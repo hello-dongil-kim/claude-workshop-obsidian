@@ -3,3 +3,10 @@
 *세션설계*.md
 # 외부 참고 콘텐츠(지윤쌤) — repo 미포함
 AI 작업실 공식 세팅북*.md
+
+# 학습자 진도
+/progress.md
+
+# Python
+__pycache__/
+*.pyc

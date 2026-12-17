@@ -3,16 +3,16 @@
 ## EXPLAIN
 
 > 🎙️ **설명 대본 (이대로 말하듯, ≤6줄 — 낭독 금지, 요약만)**
-> - vault 입구가 여럿인데, **자주 쓰는 입구**는 한 줄 명령으로 자동화 = **수집 스킬**(SKILL.md, 자동 트리거하는 마크다운 설명서).
+> - vault 입구가 여럿인데, **자주 쓰는 입구**는 한 줄 명령으로 자동화 = **수집 스킬**(SKILL.md, 부르면 정해진 대로 일하는 마크다운 설명서).
 > - 사례 3개(pdf2md·wiki2md·meeting-log)의 공통 골격 = **입력 → 변환 → frontmatter 붙여 vault 저장.**
 > - 핵심 — **직접 코딩 안 한다.** Claude에게 "이런 수집 스킬 만들어줘" 하면 SKILL.md를 짜준다(AI가 내 도구까지 만든다).
-> - 최소 골격은 name·description(트리거 키워드)만 갖추면 되고, `templates/collector-skill-template.md`에 그대로 쓸 틀이 있다.
+> - 최소 골격은 name·description(무엇을 하고 언제 쓰는지)만 갖추면 되고, `templates/collector-skill-template.md`에 그대로 쓸 틀이 있다.
 
 > **전제:** Block 4(투입 루프)에서 수집 경로 개념을 본 상태. 스킬(SKILL.md) 구조를 더 깊게 배우려면 Lv.2 Session 2를 함께 참고하면 수월하다.
 
 B4에서 봤듯 vault 입구는 여러 개다. 그중 **내가 자주 쓰는 입구**는 한 줄 명령으로 자동화할 수 있다 — 그게 **수집 스킬**이다.
 
-> 스킬(SKILL.md)이란? 특정 작업을 **자동 트리거**하는 마크다운 설명서. (Lv.2 Session 2에서 깊게 다룸 — 처음이면 그쪽 참고)
+> 스킬(SKILL.md)이란? 특정 작업의 절차를 적어 둔 마크다운 설명서. `/이름`으로 직접 부르거나, Claude가 description을 보고 맞을 때 골라 쓴다. (Lv.2 Session 2에서 깊게 다룸 — 처음이면 그쪽 참고)
 
 ### 사례 해부 — 직접 만든 수집 스킬 3개
 
@@ -33,12 +33,15 @@ B4에서 봤듯 vault 입구는 여러 개다. 그중 **내가 자주 쓰는 입
 ```markdown
 ---
 name: my-collector
-description: (무엇을) 수집해 vault에 MD로 저장. "트리거 키워드" 들어오면 작동.
+description: (무엇을) 수집해 vault에 MD로 저장한다. (언제) 사용자가 ~ 수집을 요청할 때 쓴다.
+disable-model-invocation: true
 ---
 # 언제: ~한 소스를 받으면
 # 무엇을: MD로 변환하고 frontmatter(title/type/source/created)를 붙인다
-# 어디에: 20_resources/ 에 저장한다
+# 어디에: CLAUDE.md에 적힌 자료 폴더에 저장한다
 ```
+
+`disable-model-invocation: true`는 `/my-collector`로 **직접 부를 때만** 돌게 하는 설정이다. 파일을 만드는 스킬은 이렇게 시작하는 편이 안전하다.
 
 `templates/collector-skill-template.md`에 그대로 쓸 수 있는 골격이 있다.
 
@@ -51,19 +54,19 @@ description: (무엇을) 수집해 vault에 MD로 저장. "트리거 키워드" 
 **Step 1: 내가 자주 넣는 소스 1개 정하기**
 - 예: 특정 뉴스레터, 유튜브 자막, 특정 폴더의 캡처 이미지, 즐겨 읽는 블로그
 
-**Step 2: Claude에게 스킬 스캐폴딩 시키기**
+**Step 2: Claude에게 스킬 스캐폴딩 시키기** (Vault 창에서)
 ```
 내 vault에 [내가 정한 소스]를 마크다운으로 수집하는 스킬을 만들어줘.
-.claude/skills/ 아래 SKILL.md로, frontmatter(name, description에 트리거 키워드)를 갖추고,
-수집 결과는 20_resources/에 frontmatter(title/type/source/created)를 붙여 저장하도록 해줘.
-templates/collector-skill-template.md를 참고해.
+이 vault의 .claude/skills/my-collector/SKILL.md로 만들고,
+<워크샵 폴더>/.claude/skills/session-obsidian/templates/collector-skill-template.md의 틀을 따라줘.
+저장 폴더와 파일명은 이 vault의 CLAUDE.md 규칙을 따르고, 같은 이름이 있으면 덮어쓰지 말고 물어봐줘.
 ```
 
 **Step 3: 만든 스킬 한 번 돌려보기**
-- 실제 소스 하나로 호출 → vault에 노트가 생기는지 확인
+- 새 대화에서 `/my-collector`와 함께 **공개된 소스 하나**(회사·개인 자료가 아닌 것)를 준다 → vault에 노트가 생기는지 확인
 - 안 되면 Claude에게 "이 부분이 안 돼" 보고하고 함께 고친다
 
-> ✅ **이렇게 되면 성공:** 트리거 키워드로 스킬을 부르면, 실제 소스 1개가 frontmatter 붙은 .md로 변환돼 지정한 폴더(예: `20_resources/`)에 저장되면 성공.
+> ✅ **이렇게 되면 성공:** `/my-collector`로 스킬을 부르면, 소스 1개가 frontmatter 붙은 .md로 변환돼 지정한 폴더(예: `20_resources/`)에 저장되면 성공.
 
 ---
 위 내용을 직접 실행해보세요.
