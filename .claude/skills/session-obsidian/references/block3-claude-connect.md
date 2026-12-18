@@ -52,6 +52,8 @@ CLAUDE.md에 **"이 vault는 이렇게 생겼다"**(폴더 구성 + frontmatter 
 
 **Step 1: Vault용 CLAUDE.md 만들기**
 - 권한 모드는 Manual로 둔다. 새 파일 하나만 만드는 일이니 승인 창에서 내용을 보고 허락한다
+- Vault 루트에 `CLAUDE.md`가 **이미 있으면** 새로 만들지 않는다. 아래 요청 끝에 "이미 있는 CLAUDE.md는 덮어쓰지 말고, 더할 내용만 제안해줘"를 붙인다
+- Claude가 읽으면 안 되는 폴더가 있으면 이 요청과 Step 2 요청 끝에 "(폴더 이름)은 열지 마"를 붙인다
 - Vault 창(IDE / 터미널 / 데스크톱 Code 탭)에서 입력한다. `<워크샵 폴더>`는 이 레포를 둔 전체 경로다
   ```
   <워크샵 폴더>/.claude/skills/session-obsidian/templates/claude-md-template.md를 읽고,
@@ -67,7 +69,7 @@ CLAUDE.md에 **"이 vault는 이렇게 생겼다"**(폴더 구성 + frontmatter 
 - Claude의 분석 보고를 읽어본다
 - 다 읽었으면 Plan Mode를 끄고 Manual로 돌려놓는다 — 다음 블록부터는 노트를 만들어야 한다
 
-> ✅ **이렇게 되면 성공:** vault 루트에 `CLAUDE.md`가 생기고, Plan Mode에서 "보고만 해줘"라고 했을 때 Claude가 **파일을 고치지 않고** 분석 보고만 돌려주면 성공.
+> ✅ **이렇게 되면 성공:** vault 루트에 `CLAUDE.md`가 있고(원래 있던 파일은 덮어쓰지 않았고), Plan Mode에서 "보고만 해줘"라고 했을 때 Claude가 **파일을 고치지 않고** 분석 보고만 돌려주면 성공.
 
 ---
 위 내용을 직접 실행해보세요.

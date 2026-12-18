@@ -83,7 +83,7 @@ log.md의 첫 기록은 Block 4에서 실제로 투입한 클리핑 1건으로 �
 
 1. 워크샵 폴더의 `.claude/skills/session-obsidian/templates/sample-broken-note.md`(끊긴 링크 + frontmatter 누락이 심긴 노트)를 vault에 복사해 넣는다
 2. 아래 점검을 돌린다 — Claude가 **끊긴 링크·frontmatter 누락을 실제로 집어내는지** 눈으로 확인한다
-3. 확인했으면 샘플 노트는 삭제한다
+3. 보고에서 잡힌 것 두 가지를 워크샵 창에 한 줄로 적는다(튜터는 이 줄로 확인한다). 그다음 샘플 노트를 삭제한다
 
 ```
 내 vault를 점검해줘: 끊긴 링크, 고아 노트, frontmatter 누락, 빈 폴더를 목록으로만 보고해줘. 수정은 하지 마.
