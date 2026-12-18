@@ -1,80 +1,75 @@
-# Obsidian × Claude Code
+# Obsidian × Claude Code — 두 번째 뇌 I
+
+흩어진 자료를 한 폴더(Vault)에 모아 **Claude가 읽는 자료 창고**로 만들고, 계속 쌓이게 운영하는 과정입니다.
 
 > **대상:** Obsidian을 처음 쓰는 기획자·디자이너·PM (Lv.2 후속이자 독립 단발)
-> **전제:** Claude Code 설치 완료 + 기본 대화 경험. Obsidian은 몰라도 됨(세션 내 설치)
+> **전제:** Claude Code 설치 완료 + 기본 대화 경험. Obsidian은 몰라도 됩니다 (과정 안에서 설치합니다)
 > **총 소요:** 약 82분 (6블록) + 선택 부록 B6·B7 ~25분
-> **핵심 메타포:** Obsidian=작업대, Claude=정리하는 동료, Vault=쌓이는 자산
+> **진행 방식:** 이 폴더를 Claude Code로 열고 `/session-obsidian`을 입력하면, 튜터가 설명 → 실습 → 퀴즈 순으로 이끕니다
+> **핵심 비유:** Obsidian = 작업대, Claude = 정리하는 동료, Vault = 쌓이는 자산
 > **시리즈 위치:** [로드맵](https://github.com/hello-dongil-kim/claude-workshop) · Lv.1(앱 기초) → Lv.2(Claude Code 확장) → Lv.3(업무 자동화) → Lv.4(팀으로 넘기기) · 선택 분기: **Obsidian(두 번째 뇌 I) ← 이 워크샵** → Knowledge(두 번째 뇌 II)
 
-> **이 세션의 범위:** "AI가 읽는 두 번째 뇌"를 세팅·운영하는 데 초점을 둔다. 옵시디언을 손으로 다루는 기본기(노트·링크·그래프·검색·캡처 습관)까지 다루되, **동기화·모바일, 고급 노트법(Zettelkasten 등)은 범위 밖** — [공식 도움말](https://help.obsidian.md/) 참고.
-
 ---
 
-## 핵심 요약 — 꼭 할 것 vs 하지 말 것
+## 시작하기
 
-| 구분 | 항목 | 이유 |
+| 단계 | 할 일 |
+| ---- | ---- |
+| **1** | 이 레포를 받아 `claude-workshop-obsidian` **폴더**를 Claude Code로 연다 |
+| **2** | 입력창에 `/session-obsidian`을 입력한다 |
+| **3** | 어디서 시작할지 물으면, 처음이면 Block 0부터 한다 |
+
+**창을 두 개 씁니다.**
+
+| 창 | 여는 폴더 | 하는 일 |
 | ---- | ---- | ---- |
-| ✅ DO | **원문(클리핑)은 불변으로 두기** | '진실의 원천'. 가공물은 별도 노트로 쌓아 검증 가능하게 |
-| ✅ DO | **frontmatter를 일관되게** | AI는 본문 전에 frontmatter로 관련성 판단 → 검색 정확도↑ |
-| ✅ DO | **첫 요청은 "보고만 해줘"** | 분석→보고→diff→반영. 되돌리기 어려운 사고 예방 |
-| ✅ DO | **vault 구조를 CLAUDE.md에 적기** | AI가 폴더를 추론하지 않고 읽고 시작 |
-| ✅ DO | **작은 루프 반복(투입→가공→환원)** | 한 번에 완벽 대신 복리 누적 |
-| ✅ DO | **좋은 답변은 노트로 환원** | 채팅에 흘려보내면 사라짐 |
-| ❌ DON'T | **민감정보(키·토큰·고객정보) vault에 넣기** | Claude가 읽는 폴더 |
-| ❌ DON'T | **vault 전체를 한 번에 수정시키기** | 먼저 분석 보고, 특정 파일만 |
-| ❌ DON'T | **`.obsidian/` 폴더 수정** | 앱 설정 손상 위험 |
-| ❌ DON'T | **점검 없이 방치** | 끊긴 링크·고아·모순이 쌓임 |
-| ❌ DON'T | **폴더를 깊고 세밀하게 나누기** | 폴더 깊이는 AI에게 약한 신호. 얕게+frontmatter |
-| ❌ DON'T | **로컬 vault를 클라우드 에이전트로 자동화** | 원격은 기본 상태에서 로컬 Vault를 못 읽는다 → 로컬에서(데스크톱 앱 로컬 예약 작업 또는 cron/launchd) |
+| **워크샵 창** | 이 레포 폴더 | 설명을 듣고 퀴즈를 푼다 |
+| **Vault 창** | 내 Vault 폴더 | 실습을 한다 |
+
+실습을 마치면 워크샵 창으로 돌아와 "완료"를 입력합니다.
 
 ---
 
-## 이 과정을 마치면
+## 왜 이 편인가
 
-- Obsidian Vault가 왜 "AI의 장기기억"인지 설명할 수 있다 (RAG vs 영속 위키)
-- Obsidian을 설치하고 직접 노트·링크·그래프뷰·검색을 다룰 수 있다 (손 + Claude 양쪽)
-- PARA를 출발점 삼아 내 일에 맞는 Vault 구조를 스스로 설계할 수 있다
-- Vault용 CLAUDE.md로 Claude와 안전하게 협업할 수 있다
-- Web Clipper로 자료를 투입하고 Claude로 가공·환원하는 루프를 돌릴 수 있다
-- 점검·인덱스·로그로 Vault를 지속 가능하게 운영할 수 있다
-- (선택) AI 협업을 강화하는 플러그인을 골라 쓸 수 있다
-- (선택) Web Clipper 외 다양한 경로로 MD를 수집하고, 나만의 수집 스킬을 만들 수 있다
+- 자료가 북마크, 메모 앱, 머릿속에 **흩어져 있다**
+- Claude는 대화가 끝나면 잊는다. 그래서 **같은 맥락을 매번 다시 알려 준다**
+- 자료를 모으기만 하고 **다시 꺼내 쓰지 못한다**
 
-## 기대 효과
+자료를 마크다운 파일로 한 폴더에 모으면, Claude가 그 폴더를 읽고 일할 수 있습니다. 이 편에서는 그 폴더를 만들고, 넣고 → 정리하고 → 되돌려 쌓는 작은 루프를 돌립니다.
 
-| Block | Before | After |
+### 이 편의 범위
+
+"AI가 읽는 두 번째 뇌"를 만들고 운영하는 데 초점을 둡니다. Obsidian을 손으로 다루는 기본기(노트·링크·그래프·검색·캡처 습관)까지 다룹니다. **동기화·모바일, 고급 노트법(Zettelkasten 등)은 다루지 않습니다** — [공식 도움말](https://help.obsidian.md/)을 참고합니다.
+
+### 처음 보는 말
+
+| 말 | 뜻 |
+| ---- | ---- |
+| **Vault** | Obsidian이 여는 폴더 하나. 그 안의 `.md` 파일이 노트다 |
+| **frontmatter** | 노트 맨 위에 적는 정보 칸 (날짜, 종류, 태그 등) |
+| **위키링크** | `[[노트 이름]]`처럼 적어 노트끼리 잇는 링크 |
+| **PARA** | 폴더를 프로젝트·영역·자료·보관으로 나누는 방법. 여기서는 출발점으로만 쓴다 |
+| **클리핑** | 웹 페이지를 노트로 저장한 것 |
+
+## 끝나면 할 수 있는 것
+
+- Vault가 왜 "AI의 장기기억"인지 설명한다 (필요할 때만 찾아 읽는 방식과, 정리해 쌓아 두는 방식의 차이)
+- Obsidian을 설치하고 노트·링크·그래프뷰·검색을 다룬다 (손으로도, Claude로도)
+- PARA를 출발점 삼아 내 일에 맞는 Vault 구조를 스스로 정한다
+- Vault용 CLAUDE.md로 Claude와 안전하게 협업한다
+- Web Clipper로 자료를 넣고 Claude로 정리해 되돌리는 루프를 돌린다
+- 점검·색인·기록으로 Vault를 계속 운영한다
+- (선택) AI 협업을 돕는 플러그인을 골라 쓴다
+- (선택) Web Clipper 외의 경로로 자료를 모으고, 나만의 수집 스킬을 만든다
+
+| Block | 전 | 후 |
 | ---- | ------ | ----- |
-| **0** | 지식이 북마크·메모앱·머릿속에 흩어짐 | "AI가 읽는 DB"라는 관점 + RAG vs 누적 이해 |
-| **1~2** | Obsidian 막막, 폴더 정답 찾기 | 설치+첫 노트 + 얕은 구조를 스스로 변형 |
-| **3** | 매번 같은 맥락 반복 설명 | CLAUDE.md로 규칙·지도 자동 적용 + 안전 순서 |
-| **4~5** | 자료만 쌓고 방치 | 투입→가공→환원 루프 + 점검·로그로 복리 운영 |
-| **6**(선택) | 플러그인 뭘 깔지 막막 | AI 협업 강화 기준으로 큐레이션해 선택 |
-
----
-
-## 사전 준비
-
-| 항목 | 요구사항 |
-| ---- | -------- |
-| Claude Code | 설치 완료 (IDE 확장 / 데스크톱 앱 / CLI 중 하나) |
-| 계정 | Claude Pro, Max, Ultra, Team, Enterprise 중 하나 (그 밖의 인증은 [공식 설치 문서](https://code.claude.com/docs/en/setup) 참고) |
-| 인터넷 | 필요 |
-| Obsidian | **세션 내 설치** (Block 1) — 미리 안 깔아도 됨 |
-| Web Clipper | **세션 내 설치** (Block 4) |
-
----
-
-## 사용 방법
-
-이 폴더(`claude-workshop-obsidian`)를 Claude Code에서 열고:
-
-```text
-/session-obsidian
-```
-
-시작 블록 선택지가 뜨면, 처음이면 Block 0부터 진행하세요.
-
-**창을 두 개 씁니다.** 이 폴더를 연 대화(워크샵 창)에서 설명·퀴즈를 하고, 실습은 내 Vault를 연 다른 창(Vault 창)에서 합니다. 실습을 마치면 워크샵 창으로 돌아와 "완료"를 입력하세요.
+| **0** | 지식이 북마크·메모 앱·머릿속에 흩어짐 | "AI가 읽는 자료 창고"라는 관점 |
+| **1~2** | Obsidian이 막막하고 폴더의 정답을 찾는다 | 설치와 첫 노트, 얕은 구조를 스스로 고친다 |
+| **3** | 매번 같은 맥락을 반복해 설명 | CLAUDE.md로 규칙과 지도가 자동 적용되고, 안전한 순서를 안다 |
+| **4~5** | 자료만 쌓고 방치 | 넣기 → 정리 → 되돌리기 루프, 점검과 기록으로 계속 운영 |
+| **6** (선택) | 플러그인을 뭘 깔지 막막 | AI 협업을 돕는 기준으로 골라 쓴다 |
 
 ---
 
@@ -89,49 +84,55 @@ Block 0  →  Block 1  →  Block 2  →  Block 3  →  Block 4  →  Block 5
  + 선택 부록:  Block 6 (플러그인, ~10분) · Block 7 (나만의 수집 스킬, ~15분)
 ```
 
-| Block | 주제 | 핵심 한 줄 | 산출물 |
+| Block | 주제 | 하는 일 | 산출물 |
 | ---- | ---- | ---------- | ------ |
-| **0** | 왜 두 번째 뇌인가 | RAG vs 영속 위키 — 갈수록 똑똑해지는 이유 | (개념) |
-| **1** | Obsidian 설치 + 기초 | vault=폴더, note=.md, frontmatter, wikilink, 그래프·검색 | Vault + 손/Claude 노트 + 그래프 확인 |
-| **2** | Vault 구조 | 폴더·파일명·frontmatter — PARA에서 내 식으로 변형 | 얕은 폴더 골격 + 파일명 규칙 |
-| **3** | Claude Code 연결 | CLAUDE.md = 규칙서 + vault 지도, 안전 순서 | vault용 CLAUDE.md |
-| **4** | 운영 ① 투입 루프 | 다양한 입력경로(Web Clipper·pdf2md·wiki2md·meeting-log) → 가공 → 환원 | 클리핑→정리노트 1사이클 |
-| **5** | 운영 ② 지속 가능하게 | 점검 · index.md · log.md | 점검 1회 + index·로그 1줄 + 갱신 규칙 |
-| **6** | (선택) 플러그인으로 더 나아가기 | AI 협업 강화 플러그인 큐레이션 | 플러그인 1개 설치 |
-| **7** | (선택) 나만의 수집 스킬 만들기 | wiki2md·pdf2md·meeting-log처럼 직접 (Claude 스캐폴딩) | 수집 스킬 1개 |
+| **0** | 왜 두 번째 뇌인가 | 찾아 읽는 방식(RAG)과 정리해 쌓는 방식의 차이를 안다 | (개념) |
+| **1** | Obsidian 설치 + 기초 | Vault = 폴더, 노트 = .md. frontmatter, 위키링크, 그래프, 검색 | Vault + 손으로·Claude로 만든 노트 + 그래프 확인 |
+| **2** | Vault 구조 | 폴더·파일명·frontmatter를 PARA에서 내 식으로 고친다 | 얕은 폴더 골격 + 파일명 규칙 |
+| **3** | Claude Code 연결 | CLAUDE.md = 규칙서 + Vault 지도. 안전한 순서 | Vault용 CLAUDE.md |
+| **4** | 운영 ① 넣는 루프 | 여러 입력 경로(Web Clipper·pdf2md·wiki2md·meeting-log) → 정리 → 되돌리기 | 클리핑 → 정리 노트 한 사이클 |
+| **5** | 운영 ② 계속 가게 | 점검 · index.md · log.md | 점검 1회 + index·log 1줄 + 갱신 규칙 |
+| **6** | (선택) 플러그인 | AI 협업을 돕는 플러그인 고르기 | 플러그인 1개 설치 + 기능이 한 번 작동하는 것 확인 |
+| **7** | (선택) 나만의 수집 스킬 | wiki2md·pdf2md·meeting-log 같은 스킬을 Claude와 함께 만든다 | 수집 스킬 1개 |
 
----
+### 추천 플러그인 (Block 6)
 
-## 추천 플러그인 (Block 6 부록)
+플러그인은 필수가 아닙니다. **"AI가 읽는 자료 창고를 더 좋게 하는가"** 를 기준으로 고릅니다.
 
-플러그인은 필수가 아니다. **"AI가 읽는 DB를 강화하는가"** 기준으로 골라 쓴다.
-
-| 묶음 | 플러그인 | 두 번째 뇌에 왜 |
+| 묶음 | 플러그인 | 왜 도움이 되나 |
 | ---- | ---- | ---- |
-| **자료 투입** | Text Extractor · PDF++ | 이미지·PDF 속 글자를 뽑아 노트에 옮기면 Claude가 읽음 |
-| **구조·자동화** | Dataview · Templater · *(core) Templates·Daily notes·Bases* | frontmatter를 대시보드로 — "정밀 필터"를 눈으로 |
-| **검색·탐색** | Omnisearch · *(core) 백링크* | 사람용 빠른 검색(Claude의 grep 보완) |
-| **AI 작성** | Smart Composer | 커뮤니티 플러그인 — 가벼운 편집용, 대량·구조는 Claude Code |
-| **취향** | Excalidraw · Google Calendar · Typewriter Mode | 주제와 약결합, 필요하면 |
+| **자료 넣기** | Text Extractor · PDF++ | Text Extractor는 이미지·PDF 속 글자를 뽑아 Claude가 읽게 한다. PDF++는 PDF에 친 밑줄과 메모를 노트와 잇는다 |
+| **구조·자동화** | Dataview · Templater · *(기본 내장) Templates·Daily notes·Bases* | frontmatter를 표와 대시보드로 본다 |
+| **검색·탐색** | Omnisearch · *(기본 내장) 백링크* | 사람이 쓰는 빠른 검색 (Claude의 검색을 보완) |
+| **AI 작성** | Smart Composer | 가벼운 편집용. 대량 작업과 구조 변경은 Claude Code로 한다 |
+| **취향** | Excalidraw · Google Calendar · Typewriter Mode | 주제와는 거리가 있다. 필요하면 쓴다 |
 
-> Dataview 쿼리 문법이 어렵다면 Claude에게 "이 조건으로 Dataview 쿼리 짜줘"라고 하면 된다.
+> Dataview 쿼리 문법이 어렵다면 Claude에게 "이 조건으로 Dataview 쿼리 짜줘"라고 하면 됩니다.
 
 ---
 
-## 진행 방법
+## 준비물
 
-### 2-Phase 진행
+| 항목 | 요구사항 |
+| ---- | -------- |
+| Claude Code | 설치 완료 (IDE 확장 / 데스크톱 앱 / CLI 중 하나) |
+| 계정 | Claude Pro, Max, Ultra, Team, Enterprise 중 하나 (그 밖의 인증은 [공식 설치 문서](https://code.claude.com/docs/en/setup) 참고) |
+| 인터넷 | 필요 |
+| Obsidian | **과정 안에서 설치** (Block 1) — 미리 깔지 않아도 된다 |
+| Web Clipper | **과정 안에서 설치** (Block 4) |
 
-각 블록은 **2턴**으로 진행됩니다:
+---
 
-| Phase | 내용 | 사용자 액션 |
+## 진행 방식
+
+블록마다 두 단계로 진행합니다.
+
+| 단계 | 튜터가 하는 일 | 내가 하는 일 |
 | ----- | ---- | ---------- |
-| **A** | 개념 설명 + 실습 안내 | 직접 실행해보기 |
-| **B** | 산출물 확인 → 퀴즈(회상형 + 적용형) | 정답 선택 → 피드백(오답 시 해당 구간 다시 짚고 재시도) → 진도 저장 → 다음 블록 |
+| **① 설명과 실습** | 개념을 설명하고 실습을 안내한다 | Vault 창에서 직접 해 본다. 끝나면 워크샵 창에 "완료" 또는 "다음"이라고 입력한다 |
+| **② 확인과 퀴즈** | 만든 것을 확인하고 퀴즈 2문항(회상형, 적용형)을 낸다 | 답을 고른다. 틀리면 해당 부분을 다시 짚고 한 번 더 푼다 |
 
-실행이 끝나면 "완료" 또는 "다음"이라고 입력하세요.
-
-### 학습 진도 추적
+진도는 이 폴더 맨 위의 `progress.md`에 저장됩니다. 다음에 다시 열면 튜터가 이를 읽고 이어갈 블록을 제안합니다. 이미 아는 블록은 설명을 1분 요약으로 줄일 수 있습니다 (실습 결과는 확인합니다).
 
 ```text
 [ ] Block 0: 왜 두 번째 뇌인가 (RAG vs 영속 위키)
@@ -144,21 +145,24 @@ Block 0  →  Block 1  →  Block 2  →  Block 3  →  Block 4  →  Block 5
 [ ] Block 7: (선택) 나만의 수집 스킬 만들기
 ```
 
-> **팁:** 블록을 마칠 때마다 튜터가 이 폴더 맨 위의 `progress.md`를 만들고 갱신합니다. 다음에 다시 열면 이를 읽고 이어갈 블록을 제안합니다. 이미 아는 블록은 설명을 1분 요약으로 줄일 수 있습니다(실습 결과는 확인합니다).
-
 ---
 
-## 파일 구조
+## 꼭 할 것과 하지 말 것
 
-```text
-claude-workshop-obsidian/
-├── README.md                          ← 이 파일 (자가학습 핸드북)
-├── scripts/check_blocks.py            ← 구조 검사
-└── .claude/skills/session-obsidian/
-    ├── SKILL.md                       (튜터 라우터)
-    ├── references/ (8)                (블록별 EXPLAIN→EXECUTE→QUIZ, B6=플러그인·B7=수집 스킬 부록)
-    └── templates/ (8)                 (claude-md·note·clipping·index·log·collector-skill·sample-broken·progress)
-```
+| 구분 | 항목 | 이유 |
+| ---- | ---- | ---- |
+| ✅ 한다 | **원문(클리핑)은 고치지 않고 두기** | 원문이 사실의 기준이다. 정리한 것은 별도 노트로 쌓아야 나중에 대조할 수 있다 |
+| ✅ 한다 | **frontmatter를 한결같이 적기** | Claude는 본문보다 먼저 frontmatter로 관련이 있는지 판단한다. 검색이 정확해진다 |
+| ✅ 한다 | **첫 요청은 "보고만 해줘"** | 분석 → 보고 → 바뀔 내용 확인 → 반영. 되돌리기 어려운 사고를 막는다 |
+| ✅ 한다 | **Vault 구조를 CLAUDE.md에 적기** | Claude가 폴더를 짐작하지 않고 읽고 시작한다 |
+| ✅ 한다 | **작은 루프를 반복하기 (넣기 → 정리 → 되돌리기)** | 한 번에 완벽하게 하려 하지 않는다. 조금씩 쌓인다 |
+| ✅ 한다 | **좋은 답변은 노트로 되돌리기** | 대화창에 두면 사라진다 |
+| ❌ 안 한다 | **민감 정보(키·토큰·고객 정보)를 Vault에 넣기** | Vault는 Claude가 읽는 폴더다 |
+| ❌ 안 한다 | **Vault 전체를 한 번에 고치게 하기** | 먼저 분석 보고를 받고, 정한 파일만 고친다 |
+| ❌ 안 한다 | **`.obsidian/` 폴더 고치기** | 앱 설정이 망가질 수 있다 |
+| ❌ 안 한다 | **점검 없이 방치하기** | 끊긴 링크, 어디에도 연결되지 않은 노트, 서로 어긋나는 내용이 쌓인다 |
+| ❌ 안 한다 | **폴더를 깊고 잘게 나누기** | 폴더 깊이는 AI에게 약한 단서다. 얕은 폴더와 frontmatter로 구분한다 |
+| ❌ 안 한다 | **내 컴퓨터의 Vault를 클라우드 에이전트로 자동화하기** | 원격 에이전트는 기본 상태에서 내 컴퓨터의 Vault를 읽지 못한다. 내 컴퓨터에서 돌린다 (데스크톱 앱의 로컬 예약 작업, 또는 cron/launchd) |
 
 ---
 
@@ -166,11 +170,31 @@ claude-workshop-obsidian/
 
 | 증상 | 해결 |
 | ---- | ---- |
-| 스킬이 인식되지 않음 | Claude Code에서 `claude-workshop-obsidian` 폴더를 열었는지 확인 (File → Open Folder) |
-| `/session-obsidian`가 안 됨 | `/` 입력 후 자동완성 목록 확인. 목록에 없으면 `claude-workshop-obsidian` 폴더를 다시 열기 |
-| 퀴즈가 Phase A에서 나옴 | "STOP PROTOCOL을 따라줘"라고 리마인드 |
-| 블록을 건너뛰고 싶음 | 시작 시 원하는 블록 번호를 선택 |
-| Web Clipper 저장이 안 됨 | 확장 설정에서 대상 Vault·폴더가 지정됐는지 확인 |
+| 스킬이 인식되지 않는다 | Claude Code에서 `claude-workshop-obsidian` 폴더를 열었는지 확인한다 (File → Open Folder) |
+| `/session-obsidian`이 안 된다 | `/`를 입력해 자동완성 목록을 확인한다. 목록에 없으면 `claude-workshop-obsidian` 폴더를 다시 연다 |
+| 튜터가 실습 전에 퀴즈를 낸다 | "퀴즈는 내가 '완료'라고 한 뒤에 내 줘"라고 입력한다 |
+| 특정 블록부터 하고 싶다 | 시작할 때 원하는 블록 번호를 고른다 |
+| Web Clipper 저장이 안 된다 | 확장 설정에서 대상 Vault와 폴더가 지정됐는지 확인한다 |
+
+---
+
+## 다음 편 — Knowledge
+
+Vault에 노트가 수백 개 쌓이고 찾기가 어려워지면 [Knowledge — 두 번째 뇌 II](https://github.com/hello-dongil-kim/claude-workshop-knowledge)로 갑니다. 뜻으로 찾는 검색과 주제 지도를 붙입니다. 선택 블록 B7(나만의 수집 스킬)까지 해 두면 바로 이어집니다.
+
+---
+
+## 파일 구조
+
+```text
+claude-workshop-obsidian/
+├── README.md                          ← 이 파일
+├── scripts/check_blocks.py            ← 구조 검사 (만드는 사람용)
+└── .claude/skills/session-obsidian/
+    ├── SKILL.md                       (튜터 진행 규칙)
+    ├── references/ (8)                (블록별 설명·실습·퀴즈. B6 = 플러그인, B7 = 수집 스킬)
+    └── templates/ (8)                 (claude-md·note·clipping·index·log·collector-skill·sample-broken·progress)
+```
 
 ---
 
